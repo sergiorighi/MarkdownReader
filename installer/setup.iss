@@ -1,9 +1,9 @@
 ; Inno Setup Script for MarkdownReader
-; Version: 1.1.1
+; Version: 1.2.0
 ; Publisher: Sergio Righi
 
 #define MyAppName "MarkdownReader"
-#define MyAppVersion "1.1.1"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "Sergio Righi"
 #define MyAppExeName "MarkdownReader.exe"
 #define MyAppCopyright "© 2026 Sergio Righi"

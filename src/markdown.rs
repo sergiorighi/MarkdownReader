@@ -97,6 +97,7 @@ pub fn build_shell_html(config: &Config) -> String {
     <title>MarkdownReader</title>
     <style>
         :root {
+            color-scheme: dark light;
             --font-family: __FONT_FAMILY__;
             --code-font-family: __CODE_FONT_FAMILY__;
             --font-size: __FONT_SIZE__px;
@@ -107,20 +108,145 @@ pub fn build_shell_html(config: &Config) -> String {
             --tab-hover-bg: #222226;
             --tab-active-bg: #18181b;
             --tab-active-accent: #3b82f6;
+            --tab-close-hover-bg: rgba(255, 255, 255, 0.18);
+            --tab-close-hover-color: #ffffff;
             --text-color: #e4e4e7;
             --heading-color: #fafafa;
             --muted-color: #a1a1aa;
             --link-color: #60a5fa;
             --border-color: #27272a;
+            --h2-border-color: rgba(255, 255, 255, 0.07);
             --table-border: #3f3f46;
             --table-header-bg: #222226;
+            --table-even-bg: rgba(255, 255, 255, 0.025);
             --code-bg: #111113;
+            --code-text: #f1f5f9;
+            --code-header-bg: rgba(255, 255, 255, 0.025);
+            --code-header-border: rgba(255, 255, 255, 0.05);
+            --code-lang-color: #94a3b8;
+            --copy-hover-bg: rgba(255, 255, 255, 0.08);
+            --copy-copied-color: #4ade80;
+            --copy-copied-border: rgba(74, 222, 128, 0.3);
             --inline-code-bg: rgba(255, 255, 255, 0.08);
             --inline-code-color: #f472b6;
             --blockquote-bg: rgba(59, 130, 246, 0.06);
             --blockquote-border: #3b82f6;
+            --blockquote-color: #cbd5e1;
+            --alert-note-color: #60a5fa;
+            --alert-tip-color: #34d399;
+            --alert-important-color: #c084fc;
+            --alert-warning-color: #fbbf24;
+            --alert-caution-color: #f87171;
             --selection-bg: #2563eb;
             --selection-color: #ffffff;
+            --prism-comment: #8b949e;
+            --prism-punctuation: #a1a1aa;
+            --prism-property: #f472b6;
+            --prism-string: #86efac;
+            --prism-operator: #93c5fd;
+            --prism-keyword: #60a5fa;
+            --prism-function: #fde047;
+            --prism-regex: #fb923c;
+            --mermaid-box-fill: #222226;
+            --mermaid-box-even-fill: #1c1c20;
+            --mermaid-box-stroke: #3f3f46;
+            --mermaid-text-fill: #e4e4e7;
+            --mermaid-rel-bg: #18181b;
+            --mermaid-err-badge: #f87171;
+            --mermaid-err-text: #fca5a5;
+            --find-bg: #27272a;
+            --find-border: #3f3f46;
+            --find-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            --find-input-bg: #18181b;
+            --find-btn-bg: #3f3f46;
+            --find-btn-hover-bg: #52525b;
+            --modal-overlay-bg: rgba(0, 0, 0, 0.70);
+            --modal-bg: #1e1e22;
+            --modal-border: #333338;
+            --modal-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            --modal-divider: rgba(255, 255, 255, 0.06);
+            --modal-desc-color: #d4d4d8;
+            --modal-meta-bg: rgba(255, 255, 255, 0.03);
+            --modal-meta-border: rgba(255, 255, 255, 0.06);
+            --modal-link-color: #93c5fd;
+            --modal-link-hover-bg: rgba(59, 130, 246, 0.12);
+            --modal-link-hover-color: #bfdbfe;
+            --modal-notices-bg: #141416;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-color: #ffffff;
+                --tab-bar-bg: #f4f4f5;
+                --tab-bg: #f4f4f5;
+                --tab-hover-bg: #e4e4e7;
+                --tab-active-bg: #ffffff;
+                --tab-active-accent: #2563eb;
+                --tab-close-hover-bg: rgba(0, 0, 0, 0.10);
+                --tab-close-hover-color: #18181b;
+                --text-color: #27272a;
+                --heading-color: #09090b;
+                --muted-color: #71717a;
+                --link-color: #2563eb;
+                --border-color: #e4e4e7;
+                --h2-border-color: #e4e4e7;
+                --table-border: #d4d4d8;
+                --table-header-bg: #f4f4f5;
+                --table-even-bg: rgba(0, 0, 0, 0.025);
+                --code-bg: #f8fafc;
+                --code-text: #1e293b;
+                --code-header-bg: rgba(0, 0, 0, 0.03);
+                --code-header-border: rgba(0, 0, 0, 0.06);
+                --code-lang-color: #64748b;
+                --copy-hover-bg: rgba(0, 0, 0, 0.06);
+                --copy-copied-color: #16a34a;
+                --copy-copied-border: rgba(22, 163, 74, 0.35);
+                --inline-code-bg: rgba(0, 0, 0, 0.06);
+                --inline-code-color: #be185d;
+                --blockquote-bg: rgba(37, 99, 235, 0.06);
+                --blockquote-border: #2563eb;
+                --blockquote-color: #3f3f46;
+                --alert-note-color: #1d4ed8;
+                --alert-tip-color: #047857;
+                --alert-important-color: #7e22ce;
+                --alert-warning-color: #b45309;
+                --alert-caution-color: #b91c1c;
+                --selection-bg: #2563eb;
+                --selection-color: #ffffff;
+                --prism-comment: #6a737d;
+                --prism-punctuation: #52525b;
+                --prism-property: #be185d;
+                --prism-string: #15803d;
+                --prism-operator: #0369a1;
+                --prism-keyword: #1d4ed8;
+                --prism-function: #7c3aed;
+                --prism-regex: #c2410c;
+                --mermaid-box-fill: #f4f4f5;
+                --mermaid-box-even-fill: #ffffff;
+                --mermaid-box-stroke: #d4d4d8;
+                --mermaid-text-fill: #18181b;
+                --mermaid-rel-bg: #ffffff;
+                --mermaid-err-badge: #dc2626;
+                --mermaid-err-text: #991b1b;
+                --find-bg: #ffffff;
+                --find-border: #d4d4d8;
+                --find-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+                --find-input-bg: #f4f4f5;
+                --find-btn-bg: #e4e4e7;
+                --find-btn-hover-bg: #d4d4d8;
+                --modal-overlay-bg: rgba(0, 0, 0, 0.40);
+                --modal-bg: #ffffff;
+                --modal-border: #e4e4e7;
+                --modal-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+                --modal-divider: rgba(0, 0, 0, 0.08);
+                --modal-desc-color: #3f3f46;
+                --modal-meta-bg: #f8fafc;
+                --modal-meta-border: #e4e4e7;
+                --modal-link-color: #2563eb;
+                --modal-link-hover-bg: rgba(37, 99, 235, 0.08);
+                --modal-link-hover-color: #1d4ed8;
+                --modal-notices-bg: #f4f4f5;
+            }
         }
 
         * {
@@ -246,9 +372,9 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .tab-close:hover {
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--tab-close-hover-bg);
             opacity: 1;
-            color: #ffffff;
+            color: var(--tab-close-hover-color);
         }
 
         #btn-new-tab {
@@ -334,7 +460,7 @@ pub fn build_shell_html(config: &Config) -> String {
             font-size: 1.5em;
             font-weight: 550;
             padding-bottom: 0.25em;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            border-bottom: 1px solid var(--h2-border-color);
         }
 
         h3 { font-size: 1.25em; font-weight: 550; }
@@ -378,11 +504,11 @@ pub fn build_shell_html(config: &Config) -> String {
             background: var(--blockquote-bg);
             border-left: 4px solid var(--blockquote-border);
             border-radius: 0 6px 6px 0;
-            color: #cbd5e1;
+            color: var(--blockquote-color);
         }
 
         blockquote p {
-            color: #cbd5e1;
+            color: var(--blockquote-color);
             margin-bottom: 0.6em;
             line-height: 1.6;
         }
@@ -416,7 +542,7 @@ pub fn build_shell_html(config: &Config) -> String {
         .markdown-alert p {
             margin-bottom: 0.5em;
             line-height: 1.6;
-            color: #cbd5e1;
+            color: var(--blockquote-color);
         }
 
         .markdown-alert > :last-child {
@@ -428,7 +554,7 @@ pub fn build_shell_html(config: &Config) -> String {
             background: rgba(59, 130, 246, 0.08);
         }
         .markdown-alert-note .markdown-alert-header {
-            color: #60a5fa;
+            color: var(--alert-note-color);
         }
 
         .markdown-alert-tip {
@@ -436,7 +562,7 @@ pub fn build_shell_html(config: &Config) -> String {
             background: rgba(16, 185, 129, 0.08);
         }
         .markdown-alert-tip .markdown-alert-header {
-            color: #34d399;
+            color: var(--alert-tip-color);
         }
 
         .markdown-alert-important {
@@ -444,7 +570,7 @@ pub fn build_shell_html(config: &Config) -> String {
             background: rgba(168, 85, 247, 0.08);
         }
         .markdown-alert-important .markdown-alert-header {
-            color: #c084fc;
+            color: var(--alert-important-color);
         }
 
         .markdown-alert-warning {
@@ -452,7 +578,7 @@ pub fn build_shell_html(config: &Config) -> String {
             background: rgba(245, 158, 11, 0.08);
         }
         .markdown-alert-warning .markdown-alert-header {
-            color: #fbbf24;
+            color: var(--alert-warning-color);
         }
 
         .markdown-alert-caution {
@@ -460,7 +586,7 @@ pub fn build_shell_html(config: &Config) -> String {
             background: rgba(239, 68, 68, 0.08);
         }
         .markdown-alert-caution .markdown-alert-header {
-            color: #f87171;
+            color: var(--alert-caution-color);
         }
 
         code {
@@ -487,8 +613,8 @@ pub fn build_shell_html(config: &Config) -> String {
             align-items: center;
             justify-content: space-between;
             padding: 6px 12px;
-            background: rgba(255, 255, 255, 0.025);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--code-header-bg);
+            border-bottom: 1px solid var(--code-header-border);
             font-size: 12px;
             font-family: var(--font-family);
             user-select: none;
@@ -496,7 +622,7 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .code-lang-label {
-            color: #94a3b8;
+            color: var(--code-lang-color);
             font-weight: 600;
             font-size: 11px;
             letter-spacing: 0.04em;
@@ -517,14 +643,14 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .code-copy-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fafafa;
+            background: var(--copy-hover-bg);
+            color: var(--heading-color);
             border-color: var(--border-color);
         }
 
         .code-copy-btn.copied {
-            color: #4ade80;
-            border-color: rgba(74, 222, 128, 0.3);
+            color: var(--copy-copied-color);
+            border-color: var(--copy-copied-border);
         }
 
         .code-block-wrapper pre {
@@ -549,7 +675,7 @@ pub fn build_shell_html(config: &Config) -> String {
 
         pre code {
             background: transparent;
-            color: #f1f5f9;
+            color: var(--code-text);
             padding: 0;
             border-radius: 0;
             font-size: 0.90em;
@@ -560,32 +686,32 @@ pub fn build_shell_html(config: &Config) -> String {
             tab-size: 4;
         }
 
-        /* Prism Dark Syntax Highlighting */
+        /* Prism Syntax Highlighting */
         .token.comment, .token.prolog, .token.doctype, .token.cdata {
-            color: #8b949e !important;
+            color: var(--prism-comment) !important;
             font-style: italic;
         }
         .token.punctuation {
-            color: #a1a1aa !important;
+            color: var(--prism-punctuation) !important;
         }
         .token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted {
-            color: #f472b6 !important;
+            color: var(--prism-property) !important;
         }
         .token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted {
-            color: #86efac !important;
+            color: var(--prism-string) !important;
         }
         .token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string {
-            color: #93c5fd !important;
+            color: var(--prism-operator) !important;
         }
         .token.atrule, .token.attr-value, .token.keyword {
-            color: #60a5fa !important;
+            color: var(--prism-keyword) !important;
             font-weight: 500;
         }
         .token.function, .token.class-name {
-            color: #fde047 !important;
+            color: var(--prism-function) !important;
         }
         .token.regex, .token.important, .token.variable {
-            color: #fb923c !important;
+            color: var(--prism-regex) !important;
         }
 
         ul, ol {
@@ -632,7 +758,7 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         tr:nth-child(even) {
-            background: rgba(255, 255, 255, 0.025);
+            background: var(--table-even-bg);
         }
 
         img {
@@ -662,21 +788,21 @@ pub fn build_shell_html(config: &Config) -> String {
             display: block;
         }
 
-        /* ER & Class diagram table boxes dark theme */
+        /* ER & Class diagram table boxes theme */
         .mermaid-container svg .entityBox,
         .mermaid-container svg .classBox {
-            fill: #222226 !important;
-            stroke: #3f3f46 !important;
+            fill: var(--mermaid-box-fill) !important;
+            stroke: var(--mermaid-box-stroke) !important;
         }
 
         .mermaid-container svg .attributeBoxOdd {
-            fill: #222226 !important;
-            stroke: #3f3f46 !important;
+            fill: var(--mermaid-box-fill) !important;
+            stroke: var(--mermaid-box-stroke) !important;
         }
 
         .mermaid-container svg .attributeBoxEven {
-            fill: #1c1c20 !important;
-            stroke: #3f3f46 !important;
+            fill: var(--mermaid-box-even-fill) !important;
+            stroke: var(--mermaid-box-stroke) !important;
         }
 
         .mermaid-container svg text,
@@ -685,13 +811,13 @@ pub fn build_shell_html(config: &Config) -> String {
         .mermaid-container svg .classTitleText,
         .mermaid-container svg .labelText,
         .mermaid-container svg .nodeLabel {
-            fill: #e4e4e7 !important;
-            color: #e4e4e7 !important;
+            fill: var(--mermaid-text-fill) !important;
+            color: var(--mermaid-text-fill) !important;
         }
 
         .mermaid-container svg .relationshipLabelBox {
-            fill: #18181b !important;
-            stroke: #3f3f46 !important;
+            fill: var(--mermaid-rel-bg) !important;
+            stroke: var(--mermaid-box-stroke) !important;
         }
 
         .mermaid-error-container {
@@ -713,13 +839,13 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .mermaid-error-badge {
-            color: #f87171;
+            color: var(--mermaid-err-badge);
             font-weight: 600;
             white-space: nowrap;
         }
 
         .mermaid-error-text {
-            color: #fca5a5;
+            color: var(--mermaid-err-text);
             font-family: var(--code-font-family);
             font-size: 11.5px;
             overflow: hidden;
@@ -740,10 +866,10 @@ pub fn build_shell_html(config: &Config) -> String {
             position: fixed;
             top: 48px;
             right: 24px;
-            background: #27272a;
-            border: 1px solid #3f3f46;
+            background: var(--find-bg);
+            border: 1px solid var(--find-border);
             border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: var(--find-shadow);
             padding: 8px 12px;
             z-index: 9999;
             align-items: center;
@@ -751,9 +877,9 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         #find-box input {
-            background: #18181b;
-            border: 1px solid #3f3f46;
-            color: #fafafa;
+            background: var(--find-input-bg);
+            border: 1px solid var(--find-border);
+            color: var(--heading-color);
             border-radius: 4px;
             padding: 6px 10px;
             font-size: 14px;
@@ -762,13 +888,13 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         #find-box input:focus {
-            border-color: #3b82f6;
+            border-color: var(--tab-active-accent);
         }
 
         #find-box button {
-            background: #3f3f46;
+            background: var(--find-btn-bg);
             border: none;
-            color: #fafafa;
+            color: var(--heading-color);
             border-radius: 4px;
             padding: 6px 10px;
             font-size: 13px;
@@ -776,18 +902,18 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         #find-box button:hover {
-            background: #52525b;
+            background: var(--find-btn-hover-bg);
         }
 
         #find-box #find-close {
             background: transparent;
-            color: #a1a1aa;
+            color: var(--muted-color);
             font-weight: bold;
             padding: 4px 8px;
         }
 
         #find-box #find-close:hover {
-            color: #ffffff;
+            color: var(--heading-color);
         }
 
         /* Modal Dialog Styles */
@@ -797,7 +923,7 @@ pub fn build_shell_html(config: &Config) -> String {
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.70);
+            background: var(--modal-overlay-bg);
             backdrop-filter: blur(4px);
             z-index: 99999;
             display: flex;
@@ -807,12 +933,12 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .modal-card {
-            background: #1e1e22;
-            border: 1px solid #333338;
+            background: var(--modal-bg);
+            border: 1px solid var(--modal-border);
             border-radius: 12px;
             width: 460px;
             max-width: 95vw;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            box-shadow: var(--modal-shadow);
             overflow: hidden;
             animation: modalFadeIn 0.15s ease-out;
         }
@@ -827,7 +953,7 @@ pub fn build_shell_html(config: &Config) -> String {
             align-items: center;
             gap: 14px;
             padding: 20px 24px 16px 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid var(--modal-divider);
             position: relative;
         }
 
@@ -837,7 +963,7 @@ pub fn build_shell_html(config: &Config) -> String {
             height: 44px;
             border-radius: 8px;
             overflow: hidden;
-            background: #18181b;
+            background: var(--bg-color);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -847,7 +973,7 @@ pub fn build_shell_html(config: &Config) -> String {
             margin: 0;
             font-size: 1.15em;
             font-weight: 600;
-            color: #fafafa;
+            color: var(--heading-color);
             border: none;
             padding: 0;
         }
@@ -878,8 +1004,8 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .modal-close-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fafafa;
+            background: var(--copy-hover-bg);
+            color: var(--heading-color);
         }
 
         .modal-body {
@@ -888,14 +1014,14 @@ pub fn build_shell_html(config: &Config) -> String {
 
         .modal-desc {
             font-size: 13.5px;
-            color: #d4d4d8;
+            color: var(--modal-desc-color);
             margin-bottom: 16px;
             line-height: 1.45;
         }
 
         .modal-meta-section {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: var(--modal-meta-bg);
+            border: 1px solid var(--modal-meta-border);
             border-radius: 8px;
             padding: 10px 14px;
             margin-bottom: 16px;
@@ -910,7 +1036,7 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .modal-meta-row:not(:last-child) {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid var(--modal-divider);
         }
 
         .modal-meta-label {
@@ -918,7 +1044,7 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .modal-meta-value {
-            color: #fafafa;
+            color: var(--heading-color);
             font-weight: 500;
         }
 
@@ -929,8 +1055,8 @@ pub fn build_shell_html(config: &Config) -> String {
 
         .modal-link-btn {
             background: transparent;
-            border: 1px solid #3f3f46;
-            color: #93c5fd;
+            border: 1px solid var(--table-border);
+            color: var(--modal-link-color);
             font-size: 12px;
             padding: 5px 12px;
             border-radius: 6px;
@@ -940,9 +1066,9 @@ pub fn build_shell_html(config: &Config) -> String {
         }
 
         .modal-link-btn:hover {
-            background: rgba(59, 130, 246, 0.12);
-            border-color: #3b82f6;
-            color: #bfdbfe;
+            background: var(--modal-link-hover-bg);
+            border-color: var(--tab-active-accent);
+            color: var(--modal-link-hover-color);
         }
 
         .modal-notices-header {
@@ -955,7 +1081,7 @@ pub fn build_shell_html(config: &Config) -> String {
         .modal-back-btn {
             background: transparent;
             border: none;
-            color: #60a5fa;
+            color: var(--link-color);
             font-size: 12.5px;
             cursor: pointer;
             padding: 4px 6px;
@@ -976,8 +1102,8 @@ pub fn build_shell_html(config: &Config) -> String {
         .modal-notices-scroll {
             max-height: 280px;
             overflow-y: auto;
-            background: #141416;
-            border: 1px solid #27272a;
+            background: var(--modal-notices-bg);
+            border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 10px 12px;
         }
@@ -985,7 +1111,7 @@ pub fn build_shell_html(config: &Config) -> String {
         .modal-notices-text {
             font-family: var(--code-font-family);
             font-size: 11px;
-            color: #a1a1aa;
+            color: var(--muted-color);
             white-space: pre-wrap;
             word-break: break-word;
             margin: 0;
@@ -999,7 +1125,7 @@ pub fn build_shell_html(config: &Config) -> String {
 <body>
     <div id="tab-bar">
         <div id="tab-list"></div>
-        <div id="btn-new-tab" title="Abrir Arquivo (Ctrl+O)">+</div>
+        <div id="btn-new-tab" title="Abrir Arquivo (Ctrl+O)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></svg></div>
         <div id="btn-about" title="About MarkdownReader">&#x24D8;</div>
     </div>
 
@@ -1175,6 +1301,220 @@ pub fn build_shell_html(config: &Config) -> String {
             let mermaidLoadingPromise = null;
             let mermaidCounter = 0;
 
+            function isLightTheme() {
+                return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            }
+
+            function getMermaidConfig() {
+                const light = isLightTheme();
+                const themeVariables = light ? {
+                    darkMode: false,
+                    background: '#f8fafc',
+                    mainBkg: '#f4f4f5',
+                    nodeBorder: '#d4d4d8',
+                    nodeTextColor: '#18181b',
+                    primaryColor: '#f4f4f5',
+                    primaryTextColor: '#18181b',
+                    primaryBorderColor: '#d4d4d8',
+                    secondaryColor: '#ffffff',
+                    secondaryTextColor: '#3f3f46',
+                    secondaryBorderColor: '#d4d4d8',
+                    tertiaryColor: '#f8fafc',
+                    tertiaryTextColor: '#52525b',
+                    tertiaryBorderColor: '#e4e4e7',
+                    textColor: '#18181b',
+                    lineColor: '#71717a',
+                    clusterBkg: '#f4f4f5',
+                    clusterBorder: '#d4d4d8',
+                    edgeLabelBackground: '#ffffff',
+                    defaultLinkColor: '#71717a',
+                    titleColor: '#09090b',
+                    actorBkg: '#f4f4f5',
+                    actorBorder: '#d4d4d8',
+                    actorTextColor: '#18181b',
+                    actorLineColor: '#a1a1aa',
+                    signalColor: '#52525b',
+                    signalTextColor: '#18181b',
+                    labelBoxBkgColor: '#f4f4f5',
+                    labelBoxBorderColor: '#d4d4d8',
+                    labelTextColor: '#18181b',
+                    loopTextColor: '#3f3f46',
+                    noteBorderColor: '#d4d4d8',
+                    noteBkgColor: '#fef9c3',
+                    noteTextColor: '#18181b',
+                    activationBorderColor: '#2563eb',
+                    activationBkgColor: '#dbeafe',
+                    sequenceNumberColor: '#ffffff',
+                    labelColor: '#18181b',
+                    altBackground: '#f4f4f5',
+                    classText: '#18181b',
+                    relationColor: '#71717a',
+                    relationLabelBackground: '#ffffff',
+                    relationLabelColor: '#3f3f46',
+                    attributeBackgroundColorOdd: '#f4f4f5',
+                    attributeBackgroundColorEven: '#ffffff',
+                    entityBorder: '#d4d4d8',
+                    entityBkg: '#f4f4f5',
+                    git0: '#2563eb',
+                    git1: '#0284c7',
+                    git2: '#4f46e5',
+                    git3: '#7c3aed',
+                    git4: '#0d9488',
+                    git5: '#64748b',
+                    git6: '#475569',
+                    git7: '#334155',
+                    gitBranchLabel0: '#ffffff',
+                    gitBranchLabel1: '#ffffff',
+                    gitBranchLabel2: '#ffffff',
+                    gitBranchLabel3: '#ffffff',
+                    gitBranchLabel4: '#ffffff',
+                    gitBranchLabel5: '#ffffff',
+                    gitBranchLabel6: '#ffffff',
+                    gitBranchLabel7: '#ffffff',
+                    gitInv0: '#ffffff',
+                    sectionBkgColor: '#f4f4f5',
+                    altSectionBkgColor: '#ffffff',
+                    sectionBkgColor2: '#f8fafc',
+                    taskBorderColor: '#2563eb',
+                    taskBkgColor: '#3b82f6',
+                    taskTextColor: '#ffffff',
+                    taskTextLightColor: '#18181b',
+                    taskTextOutsideColor: '#3f3f46',
+                    activeTaskBorderColor: '#1d4ed8',
+                    activeTaskBkgColor: '#2563eb',
+                    gridColor: '#e4e4e7',
+                    doneTaskBkgColor: '#cbd5e1',
+                    doneTaskBorderColor: '#94a3b8',
+                    critBorderColor: '#dc2626',
+                    critBkgColor: '#ef4444',
+                    todayLineColor: '#2563eb'
+                } : {
+                    darkMode: true,
+                    background: '#18181b',
+                    mainBkg: '#222226',
+                    nodeBorder: '#3f3f46',
+                    nodeTextColor: '#e4e4e7',
+                    primaryColor: '#222226',
+                    primaryTextColor: '#e4e4e7',
+                    primaryBorderColor: '#3f3f46',
+                    secondaryColor: '#1c1c20',
+                    secondaryTextColor: '#d4d4d8',
+                    secondaryBorderColor: '#3f3f46',
+                    tertiaryColor: '#18181b',
+                    tertiaryTextColor: '#a1a1aa',
+                    tertiaryBorderColor: '#27272a',
+                    textColor: '#e4e4e7',
+                    lineColor: '#71717a',
+                    clusterBkg: '#1c1c20',
+                    clusterBorder: '#2e2e33',
+                    edgeLabelBackground: '#18181b',
+                    defaultLinkColor: '#71717a',
+                    titleColor: '#fafafa',
+                    actorBkg: '#222226',
+                    actorBorder: '#3f3f46',
+                    actorTextColor: '#e4e4e7',
+                    actorLineColor: '#52525b',
+                    signalColor: '#a1a1aa',
+                    signalTextColor: '#e4e4e7',
+                    labelBoxBkgColor: '#222226',
+                    labelBoxBorderColor: '#3f3f46',
+                    labelTextColor: '#e4e4e7',
+                    loopTextColor: '#d4d4d8',
+                    noteBorderColor: '#3f3f46',
+                    noteBkgColor: '#27272a',
+                    noteTextColor: '#e4e4e7',
+                    activationBorderColor: '#3b82f6',
+                    activationBkgColor: '#1e293b',
+                    sequenceNumberColor: '#fafafa',
+                    labelColor: '#e4e4e7',
+                    altBackground: '#222226',
+                    classText: '#e4e4e7',
+                    relationColor: '#71717a',
+                    relationLabelBackground: '#18181b',
+                    relationLabelColor: '#d4d4d8',
+                    attributeBackgroundColorOdd: '#222226',
+                    attributeBackgroundColorEven: '#1c1c20',
+                    entityBorder: '#3f3f46',
+                    entityBkg: '#222226',
+                    git0: '#3b82f6',
+                    git1: '#60a5fa',
+                    git2: '#818cf8',
+                    git3: '#a78bfa',
+                    git4: '#38bdf8',
+                    git5: '#94a3b8',
+                    git6: '#64748b',
+                    git7: '#475569',
+                    gitBranchLabel0: '#fafafa',
+                    gitBranchLabel1: '#fafafa',
+                    gitBranchLabel2: '#fafafa',
+                    gitBranchLabel3: '#fafafa',
+                    gitBranchLabel4: '#fafafa',
+                    gitBranchLabel5: '#fafafa',
+                    gitBranchLabel6: '#fafafa',
+                    gitBranchLabel7: '#fafafa',
+                    gitInv0: '#18181b',
+                    sectionBkgColor: '#1c1c20',
+                    altSectionBkgColor: '#222226',
+                    sectionBkgColor2: '#18181b',
+                    taskBorderColor: '#3f3f46',
+                    taskBkgColor: '#2563eb',
+                    taskTextColor: '#fafafa',
+                    taskTextLightColor: '#e4e4e7',
+                    taskTextOutsideColor: '#d4d4d8',
+                    activeTaskBorderColor: '#60a5fa',
+                    activeTaskBkgColor: '#1d4ed8',
+                    gridColor: '#27272a',
+                    doneTaskBkgColor: '#334155',
+                    doneTaskBorderColor: '#475569',
+                    critBorderColor: '#ef4444',
+                    critBkgColor: '#991b1b',
+                    todayLineColor: '#3b82f6'
+                };
+
+                return {
+                    startOnLoad: false,
+                    theme: 'base',
+                    securityLevel: 'strict',
+                    suppressErrorRendering: true,
+                    fontFamily: 'Inter, system-ui, sans-serif',
+                    themeVariables
+                };
+            }
+
+            async function rerenderMermaidDiagrams() {
+                if (typeof mermaid === 'undefined') return;
+                mermaid.initialize(getMermaidConfig());
+                const containers = Array.from(document.querySelectorAll('.mermaid-container[data-mermaid-src]'));
+                for (const containerDiv of containers) {
+                    const rawCode = containerDiv.getAttribute('data-mermaid-src');
+                    if (!rawCode) continue;
+                    mermaidCounter++;
+                    const uniqueId = 'mermaid-retheme-' + mermaidCounter;
+                    try {
+                        const result = await mermaid.render(uniqueId, rawCode);
+                        const svg = typeof result === 'string' ? result : (result && result.svg ? result.svg : '');
+                        if (svg && svg.includes('<svg')) {
+                            containerDiv.innerHTML = svg;
+                            if (result && typeof result.bindFunctions === 'function') {
+                                result.bindFunctions(containerDiv);
+                            }
+                        }
+                    } catch (_) {
+                        const tempEl = document.getElementById(uniqueId) || document.getElementById('d' + uniqueId);
+                        if (tempEl) tempEl.remove();
+                    }
+                }
+            }
+
+            if (window.matchMedia) {
+                const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+                if (colorSchemeQuery.addEventListener) {
+                    colorSchemeQuery.addEventListener('change', () => {
+                        rerenderMermaidDiagrams();
+                    });
+                }
+            }
+
             function loadMermaidScript() {
                 if (mermaidLoadingPromise) return mermaidLoadingPromise;
                 mermaidLoadingPromise = new Promise((resolve, reject) => {
@@ -1186,105 +1526,7 @@ pub fn build_shell_html(config: &Config) -> String {
                     script.src = 'http://mdasset.localhost/__mermaid.min.js';
                     script.onload = () => {
                         try {
-                            mermaid.initialize({
-                                startOnLoad: false,
-                                theme: 'base',
-                                securityLevel: 'strict',
-                                suppressErrorRendering: true,
-                                fontFamily: 'Inter, system-ui, sans-serif',
-                                themeVariables: {
-                                    darkMode: true,
-                                    background: '#18181b',
-                                    mainBkg: '#222226',
-                                    nodeBorder: '#3f3f46',
-                                    nodeTextColor: '#e4e4e7',
-                                    primaryColor: '#222226',
-                                    primaryTextColor: '#e4e4e7',
-                                    primaryBorderColor: '#3f3f46',
-                                    secondaryColor: '#1c1c20',
-                                    secondaryTextColor: '#d4d4d8',
-                                    secondaryBorderColor: '#3f3f46',
-                                    tertiaryColor: '#18181b',
-                                    tertiaryTextColor: '#a1a1aa',
-                                    tertiaryBorderColor: '#27272a',
-                                    textColor: '#e4e4e7',
-                                    lineColor: '#71717a',
-                                    clusterBkg: '#1c1c20',
-                                    clusterBorder: '#2e2e33',
-                                    edgeLabelBackground: '#18181b',
-                                    defaultLinkColor: '#71717a',
-                                    titleColor: '#fafafa',
-
-                                    // Sequence diagram
-                                    actorBkg: '#222226',
-                                    actorBorder: '#3f3f46',
-                                    actorTextColor: '#e4e4e7',
-                                    actorLineColor: '#52525b',
-                                    signalColor: '#a1a1aa',
-                                    signalTextColor: '#e4e4e7',
-                                    labelBoxBkgColor: '#222226',
-                                    labelBoxBorderColor: '#3f3f46',
-                                    labelTextColor: '#e4e4e7',
-                                    loopTextColor: '#d4d4d8',
-                                    noteBorderColor: '#3f3f46',
-                                    noteBkgColor: '#27272a',
-                                    noteTextColor: '#e4e4e7',
-                                    activationBorderColor: '#3b82f6',
-                                    activationBkgColor: '#1e293b',
-                                    sequenceNumberColor: '#fafafa',
-
-                                    // State diagram
-                                    labelColor: '#e4e4e7',
-                                    altBackground: '#222226',
-
-                                    // Class & ER diagram
-                                    classText: '#e4e4e7',
-                                    relationColor: '#71717a',
-                                    relationLabelBackground: '#18181b',
-                                    relationLabelColor: '#d4d4d8',
-                                    attributeBackgroundColorOdd: '#222226',
-                                    attributeBackgroundColorEven: '#1c1c20',
-                                    entityBorder: '#3f3f46',
-                                    entityBkg: '#222226',
-
-                                    // Git Graph (sober cohesive palette)
-                                    git0: '#3b82f6',
-                                    git1: '#60a5fa',
-                                    git2: '#818cf8',
-                                    git3: '#a78bfa',
-                                    git4: '#38bdf8',
-                                    git5: '#94a3b8',
-                                    git6: '#64748b',
-                                    git7: '#475569',
-                                    gitBranchLabel0: '#fafafa',
-                                    gitBranchLabel1: '#fafafa',
-                                    gitBranchLabel2: '#fafafa',
-                                    gitBranchLabel3: '#fafafa',
-                                    gitBranchLabel4: '#fafafa',
-                                    gitBranchLabel5: '#fafafa',
-                                    gitBranchLabel6: '#fafafa',
-                                    gitBranchLabel7: '#fafafa',
-                                    gitInv0: '#18181b',
-
-                                    // Gantt
-                                    sectionBkgColor: '#1c1c20',
-                                    altSectionBkgColor: '#222226',
-                                    sectionBkgColor2: '#18181b',
-                                    taskBorderColor: '#3f3f46',
-                                    taskBkgColor: '#2563eb',
-                                    taskTextColor: '#fafafa',
-                                    taskTextLightColor: '#e4e4e7',
-                                    taskTextOutsideColor: '#d4d4d8',
-                                    activeTaskBorderColor: '#60a5fa',
-                                    activeTaskBkgColor: '#1d4ed8',
-                                    gridColor: '#27272a',
-                                    doneTaskBkgColor: '#334155',
-                                    doneTaskBorderColor: '#475569',
-                                    critBorderColor: '#ef4444',
-                                    critBkgColor: '#991b1b',
-                                    todayLineColor: '#3b82f6'
-                                }
-                            });
+                            mermaid.initialize(getMermaidConfig());
                             resolve();
                         } catch (err) {
                             reject(err);
@@ -1342,6 +1584,7 @@ pub fn build_shell_html(config: &Config) -> String {
 
                         const containerDiv = document.createElement('div');
                         containerDiv.className = 'mermaid-container';
+                        containerDiv.setAttribute('data-mermaid-src', rawCode);
                         containerDiv.innerHTML = svg;
                         if (typeof bindFunctions === 'function') {
                             bindFunctions(containerDiv);
@@ -1886,6 +2129,7 @@ mod tests {
         assert!(shell.contains("id=\"tab-bar\""));
         assert!(shell.contains("id=\"tab-list\""));
         assert!(shell.contains("id=\"btn-new-tab\""));
+        assert!(shell.contains("m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20"));
         assert!(shell.contains("id=\"btn-about\""));
         assert!(shell.contains("id=\"find-box\""));
         assert!(shell.contains("id=\"tab-panes\""));
@@ -1948,7 +2192,7 @@ mod tests {
         assert!(shell.contains("id=\"about-close-btn\""));
         assert!(shell.contains("id=\"btn-show-notices\""));
         assert!(shell.contains("id=\"btn-notices-back\""));
-        assert!(shell.contains("Version 1.1.1"));
+        assert!(shell.contains("Version 1.2.0"));
         assert!(shell.contains("Sergio Righi"));
         assert!(shell.contains("© 2026 Sergio Righi") || shell.contains("&copy; 2026 Sergio Righi"));
         assert!(shell.contains("MIT License"));
@@ -1967,6 +2211,8 @@ mod tests {
         assert!(shell.contains(".markdown-alert-warning"));
         assert!(shell.contains("enhanceAlertsAndQuotes"));
         assert!(shell.contains("updateTabContentByPath"));
+        assert!(shell.contains("@media (prefers-color-scheme: light)"));
+        assert!(shell.contains("color-scheme: dark light"));
     }
 
     #[test]

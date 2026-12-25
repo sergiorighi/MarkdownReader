@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] — 2026-12-25
+
+### Added
+* **Automatic System Light/Dark Theme:** CSS custom properties now follow `prefers-color-scheme: light` / `dark` across the tab bar, content typography, tables, blockquotes, GitHub alerts, code blocks, PrismJS syntax highlighting, in-page find box, About modal, and Mermaid SVG styles.
+* **Live Mermaid Theme Switching:** Mermaid diagrams adapt `themeVariables` to the system theme and re-render automatically when the OS theme changes while the app is open.
+
+### Changed
+* **Open File Button Icon:** Replaced the `+` glyph in the tab bar with the Lucide `folder-open` inline SVG icon.
+
+---
+
 ## [1.1.1] — 2026-11-19
 
 ### Fixed
